@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ad-accent: #9C7838;
+    --ad-accent-soft: #C9A96E;
+    --ad-canvas: #F8F7F4;
+    --ad-surface: #FFFFFF;
+    --ad-surface-muted: #F1EFEA;
+    --ad-border: #E2DFD7;
+    --ad-text: #111114;
+    --ad-text-muted: #555760;
+    --font-display: 'Cormorant Garamond', 'Noto Sans Devanagari', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .dark {
+    --ad-accent: #D2B478;
+    --ad-accent-soft: #B59559;
+    --ad-canvas: #070709;
+    --ad-surface: #0E0E12;
+    --ad-surface-muted: #15151B;
+    --ad-border: #23232A;
+    --ad-text: #F4F3EF;
+    --ad-text-muted: #A1A3AD;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--ad-canvas);
+    color: var(--ad-text);
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  .dark body {
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
